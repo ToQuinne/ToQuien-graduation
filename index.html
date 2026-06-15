@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Thư mời tốt nghiệp - Đàm Nguyễn Tố Quyên - Đại học Duy Tân 2026">
+    <title>Thư Mời Tốt Nghiệp | Đàm Nguyễn Tố Quyên</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --cream: #f8f1e3;
+            --beige: #e8d5b8;
+            --champagne: #d4af8a;
+            --gold: #c9a66b;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Playfair Display', serif;
+            background: var(--cream);
+            color: #3a2f2f;
+            line-height: 1.7;
+        }
+        .section {
+            padding: 100px 5%;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+        }
+        .section.visible { opacity: 1; transform: translateY(0); }
+
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .envelope {
+            width: 280px; height: 200px;
+            background: white;
+            margin: 0 auto 35px;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 55%;
+            background: linear-gradient(#d4af8a, #b38b4f);
+            clip-path: polygon(50% 100%, 0 0, 100% 0);
+            transition: 0.8s ease;
+        }
+        .envelope.open::before { transform: rotateX(180deg); }
+
+        h1 { font-size: 3rem; letter-spacing: 4px; margin-bottom: 10px; }
+        .name { font-family: 'Great Vibes', cursive; font-size: 3.2rem; color: var(--champagne); margin: 15px 0; }
+        .btn {
+            padding: 16px 50px;
+            background: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+        .btn:hover { background: #b38b4f; transform: translateY(-5px); }
+
+        .countdown-container { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; }
+        .countdown-item {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 16px;
+            min-width: 120px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .countdown-number { font-size: 2.8rem; font-weight: bold; color: var(--gold); }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .gallery img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 16px;
+            transition: 0.4s;
+        }
+        .gallery img:hover { transform: scale(1.05); }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px; height: 60px;
+            background: var(--gold);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #2c2525;
+            color: #e8d5b8;
+            text-align: center;
+            padding: 80px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div style="max-width:800px; padding:20px;">
+            <div class="envelope" id="envelope">
+                <div style="padding-top:70px; font-family:'Great Vibes', cursive; color:#3a2f2f; font-size:1.2rem;">Mở Thư Mời</div>
+            </div>
+            <h1>THƯ MỜI TỐT NGHIỆP</h1>
+            <div class="name">Đàm Nguyễn Tố Quyên</div>
+            <p style="font-size:1.4rem;">Kỹ thuật mạng • Class of 2026</p>
+            <p style="font-style:italic; font-size:1.25rem; margin:30px 0;">
+                "Khép lại một hành trình học tập,<br>mở ra một chặng đường mới đầy hy vọng."
+            </p>
+            <button onclick="openInvitation()" class="btn">Mở Thư Mời</button>
+        </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section id="countdown" class="section" style="background:white; text-align:center;">
+        <h2 style="font-size:2.5rem; margin-bottom:50px; color:var(--gold);">Đếm ngược đến ngày đặc biệt</h2>
+        <div class="countdown-container">
+            <div class="countdown-item"><div class="countdown-number" id="days">00</div><div>Ngày</div></div>
+            <div class="countdown-item"><div class="countdown-number" id="hours">00</div><div>Giờ</div></div>
+            <div class="countdown-item"><div class="countdown-number" id="minutes">00</div><div>Phút</div></div>
+            <div class="countdown-item"><div class="countdown-number" id="seconds">00</div><div>Giây</div></div>
+        </div>
+    </section>
+
+    <!-- Các phần khác sẽ được bổ sung sau nếu bạn muốn -->
+
+    <script>
+        function openInvitation() {
+            document.getElementById('envelope').classList.add('open');
+            setTimeout(() => document.getElementById('countdown').scrollIntoView({ behavior: 'smooth' }), 800);
+        }
+
+        function startCountdown() {
+            const target = new Date('2026-06-16T08:30:00').getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const diff = target - now;
+                if (diff < 0) return;
+                document.getElementById('days').textContent = String(Math.floor(diff / (1000*60*60*24))).padStart(2, '0');
+                document.getElementById('hours').textContent = String(Math.floor((diff % (1000*60*60*24)) / (1000*60*60))).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(Math.floor((diff % (1000*60*60)) / (1000*60))).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(Math.floor((diff % (1000*60)) / 1000)).padStart(2, '0');
+            }, 1000);
+        }
+
+        window.onload = () => {
+            startCountdown();
+        };
+    </script>
+</body>
+</html>
